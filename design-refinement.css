@@ -686,6 +686,12 @@ main .panel {
     box-shadow: none;
 }
 
+@media screen and (prefers-color-scheme: light) {
+    main :is(.panel, .card, .info-card, .gallery-card, .gift-shop-card, .accordion-item) {
+        background-color: #F5EDDF;
+    }
+}
+
 main :is(h1, h2, h3, h4) {
     color: var(--museum-heading);
 }
