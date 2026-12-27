@@ -14,7 +14,87 @@
   <meta name="twitter:title" content="Historical Glass Museum | Redlands, California">
   <meta name="twitter:description" content="Visit the Historical Glass Museum in Redlands, California, home to American-made glass collections in a 1903 Victorian home.">
   <meta name="twitter:image" content="https://historicalglassmuseum.com/Images/Building%20Images/new_museum_photo.jpeg">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Museum","name":"Historical Glass Museum Foundation","url":"https://historicalglassmuseum.com/","logo":"https://historicalglassmuseum.com/Images/Icons/logo_2026.png","image":"https://historicalglassmuseum.com/Images/Building%20Images/new_museum_photo.jpeg","description":"A Redlands, California museum preserving American-made glass in a 1903 Victorian home.","telephone":"+1-909-798-0868","address":{"@type":"PostalAddress","streetAddress":"1157 Orange Street","addressLocality":"Redlands","addressRegion":"CA","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"16:00"}],"foundingDate":"1976","founder":{"@type":"Person","name":"Dixie Huckabee"},"nonprofitStatus":"https://schema.org/Nonprofit501c3"},{"@context":"https://schema.org","@type":"WebPage","name":"Historical Glass Museum | Redlands, California","description":"Visit the Historical Glass Museum in Redlands, California, home to American-made glass collections in a 1903 Victorian home.","url":"https://historicalglassmuseum.com/","isPartOf":{"@type":"WebSite","name":"Historical Glass Museum","url":"https://historicalglassmuseum.com/"},"about":{"@type":"Museum","name":"Historical Glass Museum Foundation"}}]</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://historicalglassmuseum.com/#foundation",
+      "name": "Historical Glass Museum Foundation",
+      "url": "https://historicalglassmuseum.com/",
+      "foundingDate": "1976",
+      "founder": {
+        "@type": "Person",
+        "name": "Dixie Huckabee"
+      },
+      "nonprofitStatus": "https://schema.org/Nonprofit501c3",
+      "logo": "https://historicalglassmuseum.com/Images/Icons/logo_2026.png",
+      "telephone": "+1-909-798-0868",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1157 Orange Street",
+        "addressLocality": "Redlands",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "location": {
+        "@id": "https://historicalglassmuseum.com/#museum"
+      }
+    },
+    {
+      "@type": "Museum",
+      "name": "Historical Glass Museum",
+      "url": "https://historicalglassmuseum.com/",
+      "logo": "https://historicalglassmuseum.com/Images/Icons/logo_2026.png",
+      "image": "https://historicalglassmuseum.com/Images/Building%20Images/new_museum_photo.jpeg",
+      "description": "A Redlands, California museum preserving American-made glass in a 1903 Victorian home.",
+      "telephone": "+1-909-798-0868",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1157 Orange Street",
+        "addressLocality": "Redlands",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "12:00",
+          "closes": "16:00"
+        }
+      ],
+      "@id": "https://historicalglassmuseum.com/#museum"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://historicalglassmuseum.com/#website",
+      "name": "Historical Glass Museum",
+      "url": "https://historicalglassmuseum.com/",
+      "publisher": {
+        "@id": "https://historicalglassmuseum.com/#foundation"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Historical Glass Museum | Redlands, California",
+      "description": "Visit the Historical Glass Museum in Redlands, California, home to American-made glass collections in a 1903 Victorian home.",
+      "url": "https://historicalglassmuseum.com/",
+      "isPartOf": {
+        "@id": "https://historicalglassmuseum.com/#website"
+      },
+      "about": {
+        "@id": "https://historicalglassmuseum.com/#museum"
+      },
+      "@id": "https://historicalglassmuseum.com/#webpage"
+    }
+  ]
+}
+</script>
   <title>Historical Glass Museum | Redlands, California</title>
     <link rel="stylesheet" href="styles.css?v=20261227-4">
     <script src="script.js?v=20260927-5" defer></script>
