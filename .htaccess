@@ -1,3 +1,19 @@
+# BEGIN MUSEUM LEGACY REDIRECTS
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^aboutus\.html$ https://historicalglassmuseum.com/about-us.html [R=301,L,NE]
+RewriteRule ^membership\.html$ https://historicalglassmuseum.com/support-us.html [R=301,L,NE]
+RewriteRule ^helphgm\.html$ https://historicalglassmuseum.com/support-us.html [R=301,L,NE]
+RewriteRule ^giftshop\.html$ https://historicalglassmuseum.com/gift-shop.html [R=301,L,NE]
+RewriteRule ^links\.html$ https://historicalglassmuseum.com/resources.html [R=301,L,NE]
+RewriteRule ^newsletters\.html$ https://historicalglassmuseum.com/newsletter.html [R=301,L,NE]
+RewriteRule ^liberace\.html$ https://historicalglassmuseum.com/gallery.html#liberace-estate [R=301,L,NE]
+RewriteRule ^index1\.html$ https://historicalglassmuseum.com/index.html [R=301,L,NE]
+RewriteRule ^communitynewsdec2021\.pdf$ https://historicalglassmuseum.com/documents/communitynewsdec2021.pdf [R=301,L,NE]
+RewriteRule ^HGMphotoguidelines081925\.pdf$ https://historicalglassmuseum.com/documents/HGMphotoguidelines081925.pdf [R=301,L,NE]
+</IfModule>
+# END MUSEUM LEGACY REDIRECTS
+
 # Historical Glass Museum
 # Production security and performance configuration
 # Requires compatible Apache hosting modules.

@@ -1,0 +1,1528 @@
+/* ==================================================
+   HISTORICAL GLASS MUSEUM
+   Editorial Design Refinement
+   ================================================== */
+
+:root {
+    --museum-blue: #8DCBEA;
+    --museum-navy: #092B42;
+    --museum-refined-border: #C5D1D8;
+}
+
+/* HEADER */
+
+body > header,
+.site-header {
+    background: var(--museum-navy);
+    background-image: none;
+    box-shadow: none;
+}
+
+.site-header nav a,
+header nav a {
+    line-height: 1.4;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+}
+
+/* HOMEPAGE HERO */
+
+main #home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    padding-block: clamp(24px, 4vw, 48px);
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+main #home > * {
+    min-width: 0;
+}
+
+main #home .hero-media {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+main #home .hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+main #home h1 {
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-block: 12px 20px;
+    text-wrap: balance;
+}
+
+main #home p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 48ch;
+    margin-block: 0 20px;
+}
+
+/* HERO BUTTONS */
+
+main #home a:is(.btn, .button, .cta, .btn-primary,
+                .btn-secondary, .button-primary,
+                .button-secondary) {
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 2px;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+}
+
+main #home a.refined-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--museum-blue);
+    color: var(--museum-navy);
+    border: 2px solid var(--museum-navy);
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 2px;
+    box-shadow: none;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+main #home a.refined-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: inherit;
+    border: 2px solid currentColor;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 2px;
+    box-shadow: none;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+main #home a.refined-primary:hover {
+    background: var(--museum-navy);
+    color: #FFFFFF;
+    border-color: var(--museum-blue);
+}
+
+main #home a.refined-secondary:hover {
+    background: var(--museum-blue);
+    color: var(--museum-navy);
+    border-color: var(--museum-navy);
+}
+
+main #home a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* FOUNDER BIOGRAPHY */
+
+.founder-editorial p {
+    max-width: 68ch;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    margin-block: 0 1.25em;
+    overflow-wrap: break-word;
+}
+
+.founder-editorial h2,
+.founder-editorial h3 {
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.founder-editorial h3 {
+    margin-block: 1.75em 0.65em;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+    main #home {
+        gap: 24px;
+    }
+
+    main #home h1 {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+    }
+}
+
+@media (max-width: 768px) {
+    main #home {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-block: 24px;
+    }
+
+    main #home .hero-media img {
+        aspect-ratio: 4 / 3;
+        object-position: center 35%;
+    }
+
+    main #home h1 {
+        font-size: clamp(2rem, 7vw, 2.75rem);
+        text-wrap: balance;
+    }
+
+    main #home a.refined-primary,
+    main #home a.refined-secondary {
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+    main #home a.refined-primary,
+    main #home a.refined-secondary {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+    main #home a.refined-primary {
+        border-color: var(--museum-blue);
+    }
+
+    main #home a.refined-secondary {
+        color: #F8F7F3;
+    }
+
+    main #home a.refined-secondary:hover {
+        color: var(--museum-navy);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    main #home *,
+    .founder-editorial * {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    main #home {
+        display: block;
+    }
+
+    .founder-editorial p {
+        font-size: 11pt;
+        line-height: 1.5;
+    }
+}
+
+/* === UNCROPPED HERO PHOTOGRAPH === */
+
+main #home {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+}
+
+main #home .hero-media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    background: transparent;
+}
+
+main #home .hero-media img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 420px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    border: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    main #home {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main #home .hero-media img {
+        max-height: 360px;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        aspect-ratio: auto;
+        object-fit: contain;
+    }
+}
+
+/* === THREE COLUMN EDITORIAL HERO === */
+
+main #home {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 3fr)
+        minmax(0, 4fr)
+        minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+    padding-block: 32px;
+}
+
+main #home > * {
+    min-width: 0;
+}
+
+main #home .hero-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+main #home .hero-media img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    border: 0;
+    box-shadow: none;
+}
+
+main #home h1 {
+    font-size: clamp(2rem, 3vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-block: 12px 20px;
+    text-wrap: balance;
+}
+
+main #home .hero-visitor-info {
+    border-inline-start: 1px solid #8799A4;
+    padding-inline-start: clamp(20px, 2.5vw, 32px);
+    background: transparent;
+    box-shadow: none;
+    align-self: center;
+}
+
+main #home .hero-visitor-info h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 0 0 24px;
+}
+
+main #home .hero-visit-detail {
+    margin-bottom: 18px;
+}
+
+main #home .hero-visit-detail h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 4px;
+}
+
+main #home .hero-visit-detail p {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+main #home .hero-directions {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+    main #home {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.2fr);
+    }
+
+    main #home .hero-visitor-info {
+        grid-column: 1 / -1;
+        border-inline-start: 0;
+        border-top: 1px solid #8799A4;
+        padding: 24px 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    main #home .hero-visitor-info h2 {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    main #home {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    main #home .hero-media img {
+        width: auto;
+        max-width: 100%;
+        max-height: 360px;
+    }
+
+    main #home .hero-visitor-info {
+        grid-column: auto;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    main #home .hero-visit-detail {
+        margin-bottom: 12px;
+    }
+}
+
+/* === NEWSLETTER ARCHIVE === */
+
+.newsletter-year-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-block: 24px;
+}
+
+.newsletter-year {
+    min-width: 0;
+    border-top: 1px solid currentColor;
+    padding-top: 16px;
+}
+
+.newsletter-year h3 {
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+}
+
+.newsletter-year ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.newsletter-year li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.newsletter-year a {
+    display: inline-block;
+    padding-block: 10px;
+    min-height: 44px;
+    box-sizing: border-box;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pdf-meta {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1000px) {
+    .newsletter-year-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .newsletter-year-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+/* === SOLID MUSEUM BLUE HEADER === */
+
+body > header,
+.site-header {
+    background: #8DCBEA !important;
+    background-image: none !important;
+    color: #092B42 !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid #092B42;
+}
+
+body > header :is(div, nav, ul, li),
+.site-header :is(div, nav, ul, li) {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+body > header :is(a, button, span, p, h1, h2),
+.site-header :is(a, button, span, p, h1, h2) {
+    color: #092B42 !important;
+    background-image: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+body > header nav a,
+.site-header nav a {
+    background: transparent !important;
+}
+
+body > header nav a:hover,
+.site-header nav a:hover {
+    color: #092B42 !important;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+body > header a[aria-current="page"],
+.site-header a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+body > header :is(a, button):focus-visible,
+.site-header :is(a, button):focus-visible {
+    outline: 3px solid #092B42 !important;
+    outline-offset: 3px;
+}
+
+body > header button,
+.site-header button {
+    background: transparent !important;
+    border-color: #092B42 !important;
+}
+
+/* === HISTORICAL COLLECTION STORIES === */
+
+.historical-story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+}
+
+.historical-story p {
+    max-width: 68ch;
+    line-height: 1.75;
+}
+
+.historical-figure {
+    margin: 0;
+}
+
+.historical-figure img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    height: auto;
+    object-fit: contain;
+}
+
+.historical-figure figcaption {
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .historical-story-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* BEGIN REDLANDS FINAL PALETTE */
+
+:root {
+    --redlands-jelly-bean: #25799B;
+    --redlands-sinbad: #A2C5D8;
+    --redlands-serene: #7AA1BE;
+    --redlands-misty: #8FB4C7;
+    --redlands-sidecar: #F7E6CB;
+    --redlands-crimson: #85301C;
+    --redlands-scarlet: #AC3723;
+    --redlands-milan: #CB1B03;
+    --redlands-amber: #D6996D;
+    --redlands-apricot: #EAC1A3;
+    --redlands-navy: #092B42;
+    --redlands-paper: #FFFAF2;
+
+    --museum-header: #092B42;
+    --museum-header-text: #F7E6CB;
+
+    --museum-background: #F7E6CB;
+    --museum-surface: #FFFAF2;
+    --museum-text: #092B42;
+    --museum-heading: #092B42;
+    --museum-muted: #43535D;
+    --museum-link: #85301C;
+    --museum-border: #A18A72;
+    --museum-primary: #85301C;
+    --museum-primary-text: #FFFFFF;
+    --museum-primary-hover: #AC3723;
+    --museum-focus: #85301C;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --museum-background: #102A38;
+        --museum-surface: #193746;
+        --museum-text: #F7E6CB;
+        --museum-heading: #F7E6CB;
+        --museum-muted: #D2DFE5;
+        --museum-link: #A2C5D8;
+        --museum-border: #8FB4C7;
+        --museum-primary: #A2C5D8;
+        --museum-primary-text: #092B42;
+        --museum-primary-hover: #EAC1A3;
+        --museum-focus: #A2C5D8;
+    }
+}
+
+/* SOLID HIGH-CONTRAST HEADER */
+
+body > header,
+.site-header {
+    background: var(--museum-header) !important;
+    background-image: none !important;
+    color: var(--museum-header-text) !important;
+    border-bottom: 1px solid #7AA1BE !important;
+    box-shadow: none !important;
+}
+
+body > header :is(div, nav, ul, li),
+.site-header :is(div, nav, ul, li) {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+body > header :is(a, button, span, p, h1, h2),
+.site-header :is(a, button, span, p, h1, h2) {
+    color: var(--museum-header-text) !important;
+    text-shadow: none !important;
+    background-image: none !important;
+}
+
+.site-header nav a {
+    background: transparent !important;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+    color: #FFFFFF !important;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.site-header button {
+    background: transparent !important;
+    border-color: var(--museum-header-text) !important;
+}
+
+.site-header :focus-visible {
+    outline: 3px solid #F7E6CB !important;
+    outline-offset: 4px;
+}
+
+/* PRIMARY READING SURFACES */
+
+body {
+    background-color: var(--museum-background);
+    color: var(--museum-text);
+}
+
+main {
+    color: var(--museum-text);
+}
+
+main .panel {
+    background-color: var(--museum-surface);
+    color: var(--museum-text);
+    border-color: var(--museum-border);
+    box-shadow: none;
+}
+
+main :is(h1, h2, h3, h4) {
+    color: var(--museum-heading);
+}
+
+main :is(p, li, dt, dd, label, figcaption) {
+    color: inherit;
+}
+
+main a:not([class]) {
+    color: var(--museum-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* EDITORIAL ACCENTS */
+
+main .historical-story {
+    border-inline-start: 4px solid #D6996D;
+}
+
+main .hero-visitor-info {
+    border-color: var(--museum-border);
+}
+
+main .hero-visitor-info h2 {
+    color: var(--museum-link);
+}
+
+/* PRIMARY BUTTONS */
+
+main :is(
+    .button-primary,
+    .btn-primary,
+    .primary-button,
+    .button.primary,
+    .btn.primary
+) {
+    background: var(--museum-primary) !important;
+    color: var(--museum-primary-text) !important;
+    border-color: var(--museum-primary) !important;
+    background-image: none !important;
+    box-shadow: none;
+}
+
+main :is(
+    .button-primary,
+    .btn-primary,
+    .primary-button,
+    .button.primary,
+    .btn.primary
+):hover {
+    background: var(--museum-primary-hover) !important;
+    color: var(--museum-primary-text) !important;
+}
+
+/* SECONDARY BUTTONS */
+
+main :is(
+    .button-secondary,
+    .btn-secondary,
+    .secondary-button,
+    .button.secondary,
+    .btn.secondary
+) {
+    background: transparent !important;
+    color: var(--museum-text) !important;
+    border-color: var(--museum-text) !important;
+}
+
+/* FORM CONTROLS */
+
+main :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+    textarea,
+    select
+) {
+    background-color: var(--museum-surface);
+    color: var(--museum-text);
+    border-color: var(--museum-border);
+}
+
+main :is(input, textarea)::placeholder {
+    color: var(--museum-muted);
+    opacity: 1;
+}
+
+main :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--museum-primary);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+main :focus-visible {
+    outline: 3px solid var(--museum-focus);
+    outline-offset: 4px;
+}
+
+/* FOOTER */
+
+body > footer,
+.site-footer {
+    background: #092B42;
+    color: #F7E6CB;
+    background-image: none;
+}
+
+body > footer :is(a, p, h2, h3, li),
+.site-footer :is(a, p, h2, h3, li) {
+    color: #F7E6CB;
+}
+
+body > footer a,
+.site-footer a {
+    text-underline-offset: 4px;
+}
+
+body > footer :focus-visible,
+.site-footer :focus-visible {
+    outline: 3px solid #A2C5D8;
+    outline-offset: 4px;
+}
+
+/* END REDLANDS FINAL PALETTE */
+
+/* BEGIN EDITORIAL DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        --museum-background: #18191B;
+        --museum-surface: #222426;
+        --museum-text: #D5D5D5;
+        --museum-heading: #F5F3EF;
+        --museum-muted: #BFC2C5;
+        --museum-link: #A2C5D8;
+        --museum-border: #45484C;
+        --museum-primary: #A2C5D8;
+        --museum-primary-text: #18191B;
+        --museum-primary-hover: #C4DCE8;
+        --museum-focus: #A2C5D8;
+        --museum-header: #18191B;
+        --museum-header-text: #F5F3EF;
+    }
+
+    html,
+    body,
+    main,
+    #main-content {
+        background: #18191B !important;
+        color: #D5D5D5;
+    }
+
+    body > header,
+    .site-header {
+        background: #18191B !important;
+        border-bottom: 1px solid #45484C !important;
+        box-shadow: none !important;
+    }
+
+    main .panel,
+    main .card,
+    main .info-card,
+    main .historical-story,
+    main .announcement,
+    main .notice,
+    main .callout {
+        background: #222426 !important;
+        color: #D5D5D5;
+        border-color: #45484C !important;
+        box-shadow: none !important;
+    }
+
+    main :is(h1, h2, h3, h4) {
+        color: #F5F3EF !important;
+        text-shadow: none;
+    }
+
+    main :is(.eyebrow, .kicker, .section-label) {
+        color: #EAC1A3 !important;
+    }
+
+    main .hero-visitor-info {
+        background: transparent !important;
+        border-color: #45484C;
+    }
+
+    main .historical-story,
+    main .announcement,
+    main .callout {
+        border-inline-start-color: #A2C5D8 !important;
+    }
+
+    main a:not([class]) {
+        color: #A2C5D8;
+    }
+
+    main :is(h2, h3)::after {
+        background-color: #A2C5D8;
+    }
+
+    main :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+        textarea,
+        select
+    ) {
+        background: #222426;
+        color: #F5F3EF;
+        border-color: #909499;
+    }
+
+    main :focus-visible {
+        outline: 3px solid #A2C5D8;
+        outline-offset: 4px;
+    }
+
+    body > footer,
+    .site-footer {
+        background: #18191B !important;
+        border-top: 1px solid #45484C;
+        color: #D5D5D5;
+    }
+
+    .site-footer :is(a, p, h2, h3, li) {
+        color: #D5D5D5;
+    }
+}
+
+/* END EDITORIAL DARK MODE */
+
+/* INLINE COMMUNITY SECTION */
+
+.museum-community-inline {
+    margin-top: 24px;
+    padding: 24px 0 8px;
+    border-top: 1px solid var(--museum-border);
+    background: transparent;
+}
+
+.museum-community-inline h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.museum-community-inline ul {
+    padding-inline-start: 20px;
+}
+
+.museum-community-inline li {
+    margin-bottom: 12px;
+}
+
+.museum-community-inline a {
+    overflow-wrap: anywhere;
+    text-underline-offset: 4px;
+}
+
+/* BEGIN PROFESSIONAL DESIGN SYSTEM */
+
+/* ========================================
+   01 — DESIGN TOKENS
+   ======================================== */
+
+:root {
+    --museum-space-1: 8px;
+    --museum-space-2: 16px;
+    --museum-space-3: 24px;
+    --museum-space-4: 32px;
+    --museum-space-5: 40px;
+    --museum-space-6: 48px;
+    --museum-space-8: 64px;
+
+    --museum-content-width: 1280px;
+    --museum-page-gutter: clamp(20px, 3vw, 48px);
+    --museum-panel-padding: clamp(20px, 2.5vw, 32px);
+    --museum-grid-gap: clamp(20px, 2.5vw, 32px);
+
+    --museum-body-size: 1.125rem;
+    --museum-body-leading: 1.65;
+    --museum-reading-width: 68ch;
+
+    --museum-radius: 2px;
+}
+
+/* ========================================
+   02 — PAGE STRUCTURE
+   ======================================== */
+
+body {
+    margin: 0;
+    font-size: var(--museum-body-size);
+    line-height: var(--museum-body-leading);
+}
+
+main,
+#main-content {
+    width: 100%;
+    max-width: var(--museum-content-width);
+    margin-inline: auto;
+    padding-inline: var(--museum-page-gutter);
+    box-sizing: border-box;
+}
+
+main > section + section {
+    margin-block-start: var(--museum-space-6);
+}
+
+main section,
+main article,
+main aside {
+    min-width: 0;
+}
+
+main img {
+    max-width: 100%;
+}
+
+main figure {
+    margin-inline: 0;
+}
+
+/* ========================================
+   03 — TYPOGRAPHIC HIERARCHY
+   ======================================== */
+
+main h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-block: 0 var(--museum-space-3);
+    text-wrap: balance;
+}
+
+main h2 {
+    font-size: clamp(1.65rem, 2.3vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    margin-block: 0 var(--museum-space-2);
+    text-wrap: balance;
+}
+
+main h3 {
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.3;
+    margin-block: 0 var(--museum-space-2);
+}
+
+main h4 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+main p,
+main li,
+main dt,
+main dd,
+main label {
+    font-size: var(--museum-body-size);
+    line-height: var(--museum-body-leading);
+}
+
+main p {
+    max-width: var(--museum-reading-width);
+    margin-block: 0 var(--museum-space-2);
+}
+
+main p:last-child {
+    margin-bottom: 0;
+}
+
+main figcaption {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-top: var(--museum-space-2);
+}
+
+main :is(.eyebrow, .kicker, .section-label) {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    margin-bottom: var(--museum-space-2);
+}
+
+/* Remove unnecessary decorative heading bars. */
+
+main :is(h2, h3)::after {
+    display: none;
+}
+
+/* ========================================
+   04 — HEADER AND BRAND PROPORTION
+   ======================================== */
+
+.site-header {
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+.site-header :is(
+    .logo,
+    .brand,
+    .site-logo,
+    .brand-logo
+) {
+    flex-shrink: 0;
+}
+
+.site-header :is(
+    .logo,
+    .brand,
+    .site-logo,
+    .brand-logo
+) img,
+.site-header img[src*="logo" i] {
+    width: clamp(150px, 15vw, 220px) !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 76px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.site-header nav a {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 10px 12px;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.site-header nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+
+/* ========================================
+   05 — HOMEPAGE HERO
+   ======================================== */
+
+main #home {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.25fr)
+        minmax(0, 0.85fr);
+    gap: var(--museum-grid-gap);
+    align-items: start;
+    padding-block: var(--museum-space-5);
+}
+
+main #home > * {
+    min-width: 0;
+}
+
+main #home h1 {
+    font-size: clamp(2rem, 3.3vw, 3.25rem);
+    line-height: 1.08;
+}
+
+main #home .hero-media {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: transparent;
+}
+
+main #home .hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: var(--museum-radius);
+}
+
+main #home .hero-visitor-info {
+    padding-inline-start: var(--museum-space-3);
+    border-inline-start: 1px solid var(--museum-border);
+    background: transparent;
+}
+
+main #home .hero-visitor-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--museum-space-3);
+}
+
+main #home .hero-visitor-info h3 {
+    font-size: 1.125rem;
+    margin-block: var(--museum-space-2) var(--museum-space-1);
+}
+
+main #home .hero-visitor-info p {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   06 — GRID CONSISTENCY
+   ======================================== */
+
+main :is(
+    .content-grid,
+    .two-column,
+    .three-column,
+    .card-grid,
+    .newsletter-year-grid
+) {
+    gap: var(--museum-grid-gap);
+    align-items: start;
+}
+
+main :is(
+    .content-grid,
+    .two-column,
+    .three-column,
+    .card-grid
+) > * {
+    min-width: 0;
+}
+
+/* ========================================
+   07 — PANELS AND READING SURFACES
+   ======================================== */
+
+main :is(
+    .panel,
+    .card,
+    .info-card
+) {
+    padding: var(--museum-panel-padding);
+    box-sizing: border-box;
+    border: 1px solid var(--museum-border);
+    border-radius: var(--museum-radius);
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+main :is(
+    .panel,
+    .card,
+    .info-card
+) > :first-child {
+    margin-top: 0;
+}
+
+main :is(
+    .panel,
+    .card,
+    .info-card
+) > :last-child {
+    margin-bottom: 0;
+}
+
+main :is(
+    .panel,
+    .card,
+    .info-card
+) img {
+    border-radius: var(--museum-radius);
+}
+
+main :is(
+    .announcement,
+    .notice,
+    .callout
+) {
+    padding: var(--museum-panel-padding);
+    border-radius: var(--museum-radius);
+    box-shadow: none;
+}
+
+/* ========================================
+   08 — LINKS AND INTERACTIVE ELEMENTS
+   ======================================== */
+
+main a {
+    overflow-wrap: anywhere;
+    text-underline-offset: 4px;
+}
+
+main :is(
+    .button,
+    .btn,
+    .button-primary,
+    .btn-primary,
+    .primary-button,
+    .button-secondary,
+    .btn-secondary,
+    .secondary-button,
+    .museum-facebook-button
+) {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+    border-radius: var(--museum-radius);
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    box-shadow: none !important;
+}
+
+main :is(
+    .hero-actions,
+    .button-group,
+    .button-row,
+    .cta-group
+) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+main :focus-visible {
+    outline: 3px solid var(--museum-focus);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   09 — LISTS AND RELATED CONTENT
+   ======================================== */
+
+main ul,
+main ol {
+    padding-inline-start: 1.4em;
+    margin-block: var(--museum-space-2);
+}
+
+main li + li {
+    margin-top: var(--museum-space-1);
+}
+
+main .museum-community-inline,
+main .museum-facebook-card {
+    margin-top: var(--museum-space-4);
+    padding-top: var(--museum-space-3);
+    border-top: 1px solid var(--museum-border);
+    background: transparent;
+}
+
+main .museum-community-inline h2 {
+    font-size: 1.5rem;
+}
+
+/* ========================================
+   10 — FORMS
+   ======================================== */
+
+main :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    textarea,
+    select
+) {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    min-height: 48px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+main fieldset {
+    min-width: 0;
+}
+
+main legend {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   11 — FOOTER
+   ======================================== */
+
+body > footer,
+.site-footer {
+    padding: var(--museum-space-4)
+             var(--museum-page-gutter);
+    font-size: 1rem;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+body > footer a,
+.site-footer a {
+    display: inline-block;
+    padding-block: 8px;
+    text-underline-offset: 4px;
+}
+
+/* ========================================
+   12 — RESPONSIVE COMPOSITION
+   ======================================== */
+
+@media (max-width: 1100px) {
+
+    main #home {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.2fr);
+    }
+
+    main #home .hero-visitor-info {
+        grid-column: 1 / -1;
+        border-inline-start: 0;
+        border-top: 1px solid var(--museum-border);
+        padding: var(--museum-space-3) 0 0;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --museum-page-gutter: 20px;
+        --museum-panel-padding: 20px;
+        --museum-grid-gap: 24px;
+    }
+
+    main #home {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: var(--museum-space-3);
+    }
+
+    main #home .hero-media img {
+        width: auto;
+        max-width: 100%;
+        max-height: 420px;
+    }
+
+    main #home .hero-visitor-info {
+        grid-column: auto;
+    }
+
+    main :is(
+        .content-grid,
+        .two-column,
+        .three-column,
+        .card-grid,
+        .newsletter-year-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main > section + section {
+        margin-block-start: var(--museum-space-4);
+    }
+
+    main h1 {
+        font-size: clamp(2rem, 7vw, 2.75rem);
+    }
+
+    .site-header img[src*="logo" i] {
+        width: 160px !important;
+        max-height: 60px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    :root {
+        --museum-page-gutter: 16px;
+        --museum-panel-padding: 16px;
+    }
+
+    main :is(
+        .button,
+        .btn,
+        .button-primary,
+        .btn-primary,
+        .button-secondary,
+        .btn-secondary
+    ) {
+        max-width: 100%;
+    }
+
+}
+
+/* ========================================
+   13 — DARK MODE SURFACE CONSISTENCY
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+
+    main :is(
+        .panel,
+        .card,
+        .info-card,
+        .announcement,
+        .notice,
+        .callout
+    ) {
+        background: var(--museum-surface) !important;
+        border-color: var(--museum-border) !important;
+        box-shadow: none !important;
+    }
+
+    main .museum-community-inline {
+        background: transparent !important;
+    }
+
+}
+
+/* ========================================
+   14 — PRESERVE PRINT FUNCTIONALITY
+   ======================================== */
+
+@media print {
+
+    main,
+    #main-content {
+        max-width: none;
+        width: 100%;
+        padding: 0;
+    }
+
+    main :is(.panel, .card, .info-card) {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    main :is(p, li, dt, dd, label) {
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    main :is(input, textarea, select) {
+        min-height: 0;
+        font-size: inherit;
+    }
+
+}
+
+/* END PROFESSIONAL DESIGN SYSTEM */
