@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+playwright-report/
+test-results/
+museum-audit.txt
+museum-accessibility-audit.json
+.env
+.env.*
+!.env.example
+*.log
+.vercel/
+.cache/
+coverage/
+__pycache__/
+*.pyc
+.idea/
+historic/
+historic_glass_museum_foundation-main/
+old site photos/
+ffset: 0.2em
+ffset: 3px
