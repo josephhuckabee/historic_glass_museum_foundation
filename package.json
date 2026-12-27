@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "python3 -m http.server 8091 --bind 127.0.0.1 --directory ."
+    "start": "python3 -m http.server 8091 --bind 127.0.0.1 --directory .",
+    "test": "node tests/analytics.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
   }
 }

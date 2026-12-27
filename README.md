@@ -2,6 +2,8 @@
 
 This is a simple static website. There is no build step.
 
+See [website operations](MAINTENANCE.md) for the cPanel update, search ownership, monitoring, privacy controls and approval steps. Analytics is disabled by default.
+
 ## Files
 
 - `index.html` - home page
@@ -23,7 +25,7 @@ This is a simple static website. There is no build step.
 
 ## Before Publishing
 
-- GitHub Pages is configured to publish the repository root. Keep the website files in the root directory.
+- Production uses InMotion Hosting under `public_html/`. Use the release checklist. Keep GitHub Pages previews separate from production.
 - If the site moves to a custom domain, update the canonical URLs, Open Graph URLs, structured data, `sitemap.xml`, and `robots.txt`.
 - Have an authorized Foundation representative review `privacy.html` and the email practices before launch.
 - Replace or add photos only in the matching `Images/` category folder, then update the corresponding image paths in the HTML.
@@ -44,7 +46,7 @@ Never put the Turnstile secret key or email credentials in this repository.
 
 ## Membership Applications
 
-Membership applications are handled by printable PDF only. Visitors download the membership application from `support-us.html`, complete it, and mail it with a check to the Foundation.
+Visitors can print the HTML membership application or download the PDF from `support-us.html`. The website does not submit application fields. Visitors mail the printed application with a check to the Foundation.
 
 Membership dues should be mailed by check with the printable application. The separate Museum donation Donorbox link is unchanged.
 

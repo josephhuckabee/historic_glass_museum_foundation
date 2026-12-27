@@ -19,3 +19,20 @@ historic_glass_museum_foundation-main/
 old site photos/
 ffset: 0.2em
 ffset: 3px
+
+# Local audits, release packages and source archives
+.museum-work/
+glass-museum-original/
+*.zip
+*.bak
+*.backup
+lighthouse*.json
+lighthouse*.html
+
+# Local backups and deployment archives
+/glass-museum-original/
+/glass-museum-production-*.zip
+/.museum-work/
+
+# Local hosting handoff, diffs and private rollback copies
+/Hosting Review/
