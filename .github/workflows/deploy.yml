@@ -64,7 +64,7 @@ jobs:
             /robots.txt \
             /sitemap.xml
           do
-            STATUS=$(curl -Ls \
+            STATUS=$(curl -Ls -A "Mozilla/5.0" \
               --retry 3 \
               --max-time 30 \
               -o /dev/null \
