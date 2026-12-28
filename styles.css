@@ -183,7 +183,6 @@ a:hover {
   border-radius: 0.35rem;
   background: var(--white);
   color: var(--ink);
-  box-shadow: var(--shadow);
 }
 
 .skip-link:focus-visible {

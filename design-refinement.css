@@ -1762,6 +1762,10 @@ header.site-header {
     box-sizing: border-box;
 }
 
+.site-header .site-nav {
+    margin-top: 0;
+}
+
 .site-header picture.optimized-picture:has(img.site-logo) {
     margin: 0 !important;
     padding-block: 4px;

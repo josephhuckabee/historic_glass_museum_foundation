@@ -10,7 +10,7 @@ checks = {
     'membership-application.html': b'print-membership',
     'privacy.html': b'privacy-choices',
     'privacy-controls.js?v=3': b'const clarityId = "zzjum40ywa"',
-    'design-refinement.css?v=20261227-1': b'.privacy-box',
+    'design-refinement.css?v=20261227-2': b'.privacy-box',
     'robots.txt': ('Sitemap: ' + DOMAIN + 'sitemap.xml').encode(),
     'sitemap.xml': ('<loc>' + DOMAIN + '</loc>').encode(),
     **{name: (ROOT / name).read_bytes() for name in VERIFICATION}
