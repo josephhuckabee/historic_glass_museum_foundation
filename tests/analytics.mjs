@@ -139,11 +139,23 @@ try {
     await page.goto(origin+"/support-us.html#membership");
     assert.equal(await page.locator("details#membership").evaluate(el=>el.open),true);
     await page.goto(origin+"/newsletter.html");
-    const issue=page.locator("[data-newsletter-url]").nth(1);
-    await issue.click();
-    assert.equal(await issue.getAttribute("aria-pressed"),"true");
-    assert.equal(await page.locator("[data-newsletter-viewer]").getAttribute("src"),
-      await issue.getAttribute("data-newsletter-url"));
+    const viewer=page.locator("[data-newsletter-viewer]");
+    const issues=page.locator("[data-newsletter-url]");
+    const initial=page.locator("[data-newsletter-url][aria-pressed=true]");
+    const checkIssue=async button=>{
+      const date=(await button.innerText()).trim();
+      const archive=page.locator("#chronological-newsletters").getByRole("link",{name:date,exact:true});
+      assert.equal(await viewer.getAttribute("src"),await archive.getAttribute("href"),date);
+      assert.equal(await viewer.getAttribute("title"),date+" newsletter");
+      assert.equal(await page.locator("[data-newsletter-heading]").innerText(),date);
+      assert.equal(await button.getAttribute("aria-pressed"),"true");
+      assert.equal(page.url(),origin+"/newsletter.html");
+    };
+    await checkIssue(initial);
+    for(const issue of (await issues.all()).reverse()){
+      await issue.click();
+      await checkIssue(issue);
+    }
     await page.goto(origin+"/membership-application.html");
     await page.fill("#member-name","Example Only");
     await page.emulateMedia({media:"print"});
