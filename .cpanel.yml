@@ -1,14 +1,4 @@
 ---
 deployment:
   tasks:
-    - >
-      /usr/bin/rsync -av
-      --exclude='.*'
-      --exclude='tests/'
-      --exclude='tools/'
-      --exclude='README.md'
-      --exclude='MAINTENANCE.md'
-      --exclude='package.json'
-      --exclude='node_modules/'
-      /home/n26a9b5/repositories/glass-museum/
-      /home/n26a9b5/public_html/
+    - /usr/bin/rsync -avn --exclude='.*' --exclude='tests/' --exclude='tools/' --exclude='README.md' --exclude='MAINTENANCE.md' --exclude='package.json' --exclude='node_modules/' /home/n26a9b5/repositories/glass-museum/ /home/n26a9b5/public_html/
