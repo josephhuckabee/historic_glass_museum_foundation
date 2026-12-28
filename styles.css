@@ -2019,12 +2019,19 @@ main {
 @media (max-width: 699px) {
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 0;
     gap: 0.75rem;
   }
 
-  .site-logo {
-    width: 10rem;
+  .brand {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .site-header img.site-logo {
+    margin-left: 0 !important;
+    /* Center the framed wordmark with Menu, allowing for the bottle below it. */
+    transform: translateY(8%);
   }
 
   .site-nav {
