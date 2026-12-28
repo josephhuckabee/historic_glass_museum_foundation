@@ -1,0 +1,86 @@
+name: Deploy Historical Glass Museum
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: museum-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy and verify production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Configure secure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/museum_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/museum_deploy
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy website
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ssh -T \
+            -p "$SSH_PORT" \
+            -i ~/.ssh/museum_deploy \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=30 \
+            "$SSH_USER@$SSH_HOST" deploy
+
+      - name: Verify production availability
+        run: |
+          set -euo pipefail
+
+          BASE="https://historicalglassmuseum.com"
+
+          for page in \
+            / \
+            /about-us.html \
+            /gallery.html \
+            /contact-us.html \
+            /support-us.html \
+            /styles.css \
+            /script.js \
+            /robots.txt \
+            /sitemap.xml
+          do
+            STATUS=$(curl -Ls \
+              --retry 3 \
+              --max-time 30 \
+              -o /dev/null \
+              -w "%{http_code}" \
+              "$BASE$page")
+
+            if [ "$STATUS" != "200" ]; then
+              echo "FAIL: $page returned $STATUS"
+              exit 1
+            fi
+
+            echo "PASS: $page returned HTTP 200"
+          done
+
+      - name: Remove SSH credentials
+        if: always()
+        run: |
+          rm -f ~/.ssh/museum_deploy
+          rm -f ~/.ssh/known_hosts
